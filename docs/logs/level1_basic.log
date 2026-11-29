@@ -1,0 +1,455 @@
+
+================================================================================
+Завдання 1.1. Налаштування середовища
+================================================================================
+[time] 1.1 create SparkSession: 5.07 s
+Spark Version: 4.0.0
+Available Cores: 2
+spark.sql.adaptive.enabled = true
+spark.serializer = org.apache.spark.serializer.KryoSerializer
+SparkSession successfully created
+
+================================================================================
+Завдання 1.2. Завантаження та огляд даних
+================================================================================
+Файл: data/2018.csv.gz
+[time] 1.2 read CSV (header, inferSchema): 23.42 s
+[time] 1.2 count: 3.05 s
+Схема даних:
+root
+ |-- FL_DATE: date (nullable = true)
+ |-- OP_CARRIER: string (nullable = true)
+ |-- OP_CARRIER_FL_NUM: integer (nullable = true)
+ |-- ORIGIN: string (nullable = true)
+ |-- DEST: string (nullable = true)
+ |-- CRS_DEP_TIME: integer (nullable = true)
+ |-- DEP_TIME: double (nullable = true)
+ |-- DEP_DELAY: double (nullable = true)
+ |-- TAXI_OUT: double (nullable = true)
+ |-- WHEELS_OFF: double (nullable = true)
+ |-- WHEELS_ON: double (nullable = true)
+ |-- TAXI_IN: double (nullable = true)
+ |-- CRS_ARR_TIME: integer (nullable = true)
+ |-- ARR_TIME: double (nullable = true)
+ |-- ARR_DELAY: double (nullable = true)
+ |-- CANCELLED: double (nullable = true)
+ |-- CANCELLATION_CODE: string (nullable = true)
+ |-- DIVERTED: double (nullable = true)
+ |-- CRS_ELAPSED_TIME: double (nullable = true)
+ |-- ACTUAL_ELAPSED_TIME: double (nullable = true)
+ |-- AIR_TIME: double (nullable = true)
+ |-- DISTANCE: double (nullable = true)
+ |-- CARRIER_DELAY: double (nullable = true)
+ |-- WEATHER_DELAY: double (nullable = true)
+ |-- NAS_DELAY: double (nullable = true)
+ |-- SECURITY_DELAY: double (nullable = true)
+ |-- LATE_AIRCRAFT_DELAY: double (nullable = true)
+ |-- DEP_TS: timestamp (nullable = true)
+ |-- ARR_TS: timestamp (nullable = true)
+ |-- CRS_DEP_TS: timestamp (nullable = true)
+
+Перші 20 рядків:
++----------+----------+-----------------+------+----+------------+--------+---------+--------+----------+---------+-------+
+|   FL_DATE|OP_CARRIER|OP_CARRIER_FL_NUM|ORIGIN|DEST|CRS_DEP_TIME|DEP_TIME|DEP_DELAY|TAXI_OUT|WHEELS_OFF|WHEELS_ON|TAXI_IN|
++----------+----------+-----------------+------+----+------------+--------+---------+--------+----------+---------+-------+
+|2018-01-01|        UA|             2429|   EWR| DEN|        1517|  1512.0|     -5.0|    15.0|    1527.0|   1712.0|   10.0|
+|2018-01-01|        UA|             2427|   LAS| SFO|        1115|  1107.0|     -8.0|    11.0|    1118.0|   1223.0|    7.0|
+|2018-01-01|        UA|             2426|   SNA| DEN|        1335|  1330.0|     -5.0|    15.0|    1345.0|   1631.0|    5.0|
+|2018-01-01|        UA|             2425|   RSW| ORD|        1546|  1552.0|      6.0|    19.0|    1611.0|   1748.0|    6.0|
+|2018-01-01|        UA|             2424|   ORD| ALB|         630|   650.0|     20.0|    13.0|     703.0|    926.0|   10.0|
+|2018-01-01|        UA|             2422|   ORD| OMA|        2241|  2244.0|      3.0|    15.0|    2259.0|      1.0|    2.0|
+|2018-01-01|        UA|             2421|   IAH| LAS|         750|   747.0|     -3.0|    14.0|     801.0|    854.0|    6.0|
+|2018-01-01|        UA|             2420|   DEN| CID|        1324|  1318.0|     -6.0|    11.0|    1329.0|   1554.0|    6.0|
+|2018-01-01|        UA|             2419|   SMF| EWR|        2224|  2237.0|     13.0|    10.0|    2247.0|    627.0|    9.0|
+|2018-01-01|        UA|             2418|   RIC| DEN|        1601|  1559.0|     -2.0|    12.0|    1611.0|   1748.0|    8.0|
+|2018-01-01|        UA|             2417|   PDX| EWR|        2240|  2235.0|     -5.0|     9.0|    2244.0|    624.0|    7.0|
+|2018-01-01|        UA|             2416|   ORD| CLE|        2059|  2300.0|    121.0|    24.0|    2324.0|    112.0|    8.0|
+|2018-01-01|        UA|             2415|   EWR| PDX|         825|   822.0|     -3.0|    15.0|     837.0|   1104.0|    5.0|
+|2018-01-01|        UA|             2414|   EWR| ATL|        1044|  1055.0|     11.0|    11.0|    1106.0|   1310.0|    5.0|
+|2018-01-01|        UA|             2413|   ORD| BTV|        2114|  2230.0|     76.0|    14.0|    2244.0|    123.0|    5.0|
+|2018-01-01|        UA|             2412|   MCO| LAX|         653|   747.0|     54.0|    14.0|     801.0|   1003.0|   22.0|
+|2018-01-01|        UA|             2411|   EWR| SMF|        1810|  1922.0|     72.0|    16.0|    1938.0|   2157.0|    4.0|
+|2018-01-01|        UA|             2410|   RSW| EWR|        1250|  1337.0|     47.0|    12.0|    1349.0|   1600.0|    6.0|
+|2018-01-01|        UA|             2409|   IAH| JAC|         940|   934.0|     -6.0|    18.0|     952.0|   1156.0|    4.0|
+|2018-01-01|        UA|             2408|   TYS| EWR|        1131|  1140.0|      9.0|     9.0|    1149.0|   1307.0|    5.0|
++----------+----------+-----------------+------+----+------------+--------+---------+--------+----------+---------+-------+
+only showing top 20 rows
+Загальна кількість записів: 7,213,446
+Колонки (30): ['FL_DATE', 'OP_CARRIER', 'OP_CARRIER_FL_NUM', 'ORIGIN', 'DEST', 'CRS_DEP_TIME', 'DEP_TIME', 'DEP_DELAY', 'TAXI_OUT', 'WHEELS_OFF', 'WHEELS_ON', 'TAXI_IN', 'CRS_ARR_TIME', 'ARR_TIME', 'ARR_DELAY', 'CANCELLED', 'CANCELLATION_CODE', 'DIVERTED', 'CRS_ELAPSED_TIME', 'ACTUAL_ELAPSED_TIME', 'AIR_TIME', 'DISTANCE', 'CARRIER_DELAY', 'WEATHER_DELAY', 'NAS_DELAY', 'SECURITY_DELAY', 'LATE_AIRCRAFT_DELAY', 'DEP_TS', 'ARR_TS', 'CRS_DEP_TS']
+
+Обов’язкові перевірки:
+  [OK] columns >= 20
+  [OK] rows > 1,000,000
+  [OK] date/time columns have DateType/TimestampType
+  Колонки дати/часу: FL_DATE (date), DEP_TS (timestamp), ARR_TS (timestamp), CRS_DEP_TS (timestamp)
+
+Валідація даних (null, дати, некоректні значення):
+[time] 1.2 validation: 2.14 s
+  rows                         7213446
+  null_FL_DATE                 0
+  null_OP_CARRIER              0
+  null_ORIGIN                  0
+  null_DEST                    0
+  null_CRS_DEP_TIME            0
+  null_CANCELLED               0
+  null_DISTANCE                0
+  date_out_of_year             0
+  date_min                     2018-01-01
+  date_max                     2018-12-31
+  bad_dep_time                 0
+  bad_distance                 0
+  bad_dep_delay                0
+  not_cancelled_no_dep_delay   4743
+  cancelled_with_dep_delay     4093
+  bad_cancelled_flag           0
+  origin_eq_dest               0
+
+================================================================================
+Завдання 1.3. Базові операції відбору
+================================================================================
++----------+----------+------+----+---------+---------+--------+
+|   FL_DATE|OP_CARRIER|ORIGIN|DEST|DEP_DELAY|ARR_DELAY|DISTANCE|
++----------+----------+------+----+---------+---------+--------+
+|2018-01-01|        9E|   JFK| BOS|     18.0|     17.0|   187.0|
+|2018-01-01|        9E|   JFK| BUF|     19.0|     53.0|   301.0|
+|2018-01-01|        9E|   JFK| RDU|     17.0|      8.0|   427.0|
+|2018-01-01|        9E|   JFK| ORD|     16.0|    -30.0|   740.0|
+|2018-01-01|        9E|   JFK| SYR|     37.0|      9.0|   209.0|
+|2018-01-01|        9E|   JFK| CMH|    133.0|    111.0|   483.0|
+|2018-01-01|        9E|   JFK| BUF|     70.0|     61.0|   301.0|
+|2018-01-01|        9E|   JFK| DCA|     16.0|     -9.0|   213.0|
+|2018-01-01|        B6|   JFK| FLL|     32.0|     74.0|  1069.0|
+|2018-01-01|        B6|   JFK| SJU|     28.0|     32.0|  1598.0|
+|2018-01-01|        B6|   JFK| ABQ|     33.0|      8.0|  1826.0|
+|2018-01-01|        B6|   JFK| RNO|     17.0|    -24.0|  2411.0|
+|2018-01-01|        B6|   JFK| ORD|    100.0|    132.0|   740.0|
+|2018-01-01|        B6|   JFK| PWM|     30.0|     51.0|   273.0|
+|2018-01-01|        B6|   JFK| LAX|    191.0|    189.0|  2475.0|
+|2018-01-01|        B6|   JFK| PHX|     23.0|      1.0|  2153.0|
+|2018-01-01|        B6|   JFK| PBI|     24.0|     41.0|  1028.0|
+|2018-01-01|        B6|   JFK| SMF|     34.0|      3.0|  2521.0|
+|2018-01-01|        B6|   JFK| OAK|     23.0|    -23.0|  2576.0|
+|2018-01-01|        B6|   JFK| SAN|    112.0|    150.0|  2446.0|
+|2018-01-01|        B6|   JFK| LAX|     47.0|     29.0|  2475.0|
+|2018-01-01|        B6|   JFK| BTV|     35.0|     38.0|   266.0|
+|2018-01-01|        B6|   JFK| MCO|     27.0|     45.0|   944.0|
+|2018-01-01|        B6|   JFK| ROC|     47.0|     52.0|   264.0|
+|2018-01-01|        B6|   JFK| MCO|    103.0|    116.0|   944.0|
+|2018-01-01|        B6|   JFK| BOS|     83.0|     91.0|   187.0|
+|2018-01-01|        B6|   JFK| LAX|     36.0|     25.0|  2475.0|
+|2018-01-01|        B6|   JFK| TPA|     42.0|     56.0|  1005.0|
+|2018-01-01|        B6|   JFK| DAB|     31.0|     46.0|   891.0|
+|2018-01-01|        B6|   JFK| PWM|     44.0|     55.0|   273.0|
+|2018-01-01|        B6|   JFK| SFO|     43.0|     18.0|  2586.0|
+|2018-01-01|        B6|   JFK| BOS|     23.0|     21.0|   187.0|
+|2018-01-01|        B6|   JFK| TPA|     60.0|    109.0|  1005.0|
+|2018-01-01|        B6|   JFK| RSW|     67.0|     54.0|  1074.0|
+|2018-01-01|        B6|   JFK| MCO|     73.0|     83.0|   944.0|
+|2018-01-01|        B6|   JFK| PBI|     53.0|     80.0|  1028.0|
+|2018-01-01|        B6|   JFK| HOU|     19.0|      8.0|  1428.0|
+|2018-01-01|        B6|   JFK| MCO|     37.0|     57.0|   944.0|
+|2018-01-01|        B6|   JFK| ROC|     70.0|     70.0|   264.0|
+|2018-01-01|        B6|   JFK| BUF|     43.0|     40.0|   301.0|
+|2018-01-01|        B6|   JFK| LAS|     21.0|     -9.0|  2248.0|
+|2018-01-01|        B6|   JFK| BOS|    232.0|    218.0|   187.0|
+|2018-01-01|        B6|   JFK| AUS|     29.0|     30.0|  1521.0|
+|2018-01-01|        B6|   JFK| FLL|     28.0|     22.0|  1069.0|
+|2018-01-01|        B6|   JFK| TPA|     54.0|     55.0|  1005.0|
+|2018-01-01|        B6|   JFK| BQN|     67.0|     64.0|  1576.0|
+|2018-01-01|        B6|   JFK| MCO|     21.0|     46.0|   944.0|
+|2018-01-01|        B6|   JFK| ORD|     20.0|      3.0|   740.0|
+|2018-01-01|        B6|   JFK| CLT|     56.0|     56.0|   541.0|
+|2018-01-01|        B6|   JFK| MCO|     41.0|     56.0|   944.0|
++----------+----------+------+----+---------+---------+--------+
+only showing top 50 rows
+[time] 1.3 select+filter count: 0.47 s
+Рейсів з JFK: 129,684; із затримкою вильоту > 15 хв: 23,476 (18.1%)
+Перевірка фільтрів: мінімальна затримка 16.0 (> 15), аеропортів відправлення: 1 (лише JFK)
+
+================================================================================
+Завдання 1.4. SQL інтеграція
+================================================================================
+
+--- Приклад: загальна кількість рейсів
+SELECT COUNT(*) AS total_flights FROM flights
++-------------+
+|total_flights|
++-------------+
+|      7213446|
++-------------+
+
+[time] 0.28 s
+
+--- А1. Кількість унікальних авіакомпаній
+SELECT COUNT(DISTINCT OP_CARRIER) AS unique_carriers FROM flights
++---------------+
+|unique_carriers|
++---------------+
+|             18|
++---------------+
+
+[time] 0.82 s
+
+--- А2–А3. Топ-5 авіакомпаній за кількістю рейсів і частка від загальної кількості
+SELECT OP_CARRIER,
+       COUNT(*)                                                    AS flights,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2)          AS pct_of_total
+FROM flights
+GROUP BY OP_CARRIER
+ORDER BY flights DESC
+LIMIT 5
++----------+-------+------------+
+|OP_CARRIER|flights|pct_of_total|
++----------+-------+------------+
+|        WN|1352552|       18.75|
+|        DL| 949283|       13.16|
+|        AA| 916818|       12.71|
+|        OO| 774137|       10.73|
+|        UA| 621565|        8.62|
++----------+-------+------------+
+
+[time] 1.19 s
+
+--- Б1. Середні затримки по авіакомпаніях (NULL не враховуються)
+SELECT OP_CARRIER,
+       COUNT(*)                         AS flights,
+       COUNT(DEP_DELAY)                 AS flights_with_dep_delay,
+       ROUND(AVG(DEP_DELAY), 2)         AS avg_dep_delay,
+       ROUND(AVG(ARR_DELAY), 2)         AS avg_arr_delay
+FROM flights
+GROUP BY OP_CARRIER
+ORDER BY avg_dep_delay DESC
++----------+-------+----------------------+-------------+-------------+
+|OP_CARRIER|flights|flights_with_dep_delay|avg_dep_delay|avg_arr_delay|
++----------+-------+----------------------+-------------+-------------+
+|        F9| 120035|                117747|        19.68|        14.21|
+|        B6| 305010|                298738|        15.87|        11.43|
+|        G4|  96221|                 95473|        12.92|         9.98|
+|        EV| 202890|                197324|        12.32|          8.8|
+|        OH| 278457|                266907|        12.04|         8.24|
+|        YV| 215138|                209799|        11.23|         8.85|
+|        WN|1352552|               1334479|        11.14|         4.52|
+|        9E| 245917|                235061|        10.73|         4.45|
+|        OO| 774137|                764072|        10.11|         7.04|
+|        AA| 916818|                902562|        10.08|         5.43|
+|        UA| 621565|                616882|        10.06|         5.76|
+|        NK| 176178|                174510|         9.87|         5.17|
+|        MQ| 296001|                286014|         7.77|         5.36|
+|        DL| 949283|                945888|         7.46|        -0.29|
+|        YX| 316090|                306358|         7.34|         3.08|
+|        VX|  17670|                 17242|         6.33|         1.73|
+|        AS| 245761|                243670|         2.48|         -0.5|
+|        HA|  83723|                 83486|         0.91|         0.85|
++----------+-------+----------------------+-------------+-------------+
+
+[time] 1.24 s
+
+--- Б2. Топ-3 найгірші авіакомпанії за середньою затримкою прибуття
+SELECT OP_CARRIER, ROUND(AVG(ARR_DELAY), 2) AS avg_arr_delay, COUNT(ARR_DELAY) AS flights
+FROM flights
+WHERE ARR_DELAY IS NOT NULL
+GROUP BY OP_CARRIER
+ORDER BY avg_arr_delay DESC
+LIMIT 3
++----------+-------------+-------+
+|OP_CARRIER|avg_arr_delay|flights|
++----------+-------------+-------+
+|        F9|        14.21| 117523|
+|        B6|        11.43| 297758|
+|        G4|         9.98|  95192|
++----------+-------------+-------+
+
+[time] 1.18 s
+
+--- Б3. Аналогічно для аеропортів відправлення (аеропорти з ≥ 1000 рейсів)
+SELECT ORIGIN,
+       COUNT(*)                   AS flights,
+       ROUND(AVG(DEP_DELAY), 2)   AS avg_dep_delay,
+       ROUND(AVG(ARR_DELAY), 2)   AS avg_arr_delay
+FROM flights
+GROUP BY ORIGIN
+HAVING COUNT(*) >= 1000
+ORDER BY avg_dep_delay DESC
+LIMIT 10
++------+-------+-------------+-------------+
+|ORIGIN|flights|avg_dep_delay|avg_arr_delay|
++------+-------+-------------+-------------+
+|   TTN|   2603|        25.31|        20.37|
+|   EGE|   2154|        21.95|        16.29|
+|   BLV|   1019|        21.37|        18.68|
+|   SWF|   1791|         19.9|        17.42|
+|   LCK|   1084|        19.77|        17.67|
+|   MEI|   1093|        18.26|        15.12|
+|   MQT|   1352|        16.53|        14.73|
+|   LYH|   1066|        15.69|         9.47|
+|   HPN|   9875|        15.68|        11.33|
+|   BQN|   1960|        15.66|         8.07|
++------+-------+-------------+-------------+
+
+[time] 0.96 s
+
+--- Б3. Топ-5 аеропортів відправлення за кількістю рейсів
+SELECT ORIGIN, COUNT(*) AS flights, ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct_of_total
+FROM flights GROUP BY ORIGIN ORDER BY flights DESC LIMIT 5
++------+-------+------------+
+|ORIGIN|flights|pct_of_total|
++------+-------+------------+
+|   ATL| 390046|        5.41|
+|   ORD| 332953|        4.62|
+|   DFW| 279298|        3.87|
+|   DEN| 235989|        3.27|
+|   CLT| 233317|        3.23|
++------+-------+------------+
+
+[time] 1.01 s
+
+--- В1. Середня затримка по авіакомпаніях за місяцями
+SELECT OP_CARRIER,
+       MONTH(FL_DATE)            AS month,
+       COUNT(*)                  AS flights,
+       ROUND(AVG(DEP_DELAY), 2)  AS avg_dep_delay
+FROM flights
+GROUP BY OP_CARRIER, MONTH(FL_DATE)
+ORDER BY OP_CARRIER, month
++----------+-----+-------+-------------+
+|OP_CARRIER|month|flights|avg_dep_delay|
++----------+-----+-------+-------------+
+|        9E|    1|  18234|        12.36|
+|        9E|    2|  17375|        13.37|
+|        9E|    3|  21272|         8.74|
+|        9E|    4|  20901|         12.1|
+|        9E|    5|  21097|         8.76|
+|        9E|    6|  21948|         11.1|
+|        9E|    7|  21462|        13.36|
+|        9E|    8|  22820|        15.95|
+|        9E|    9|  19676|         7.74|
+|        9E|   10|  20943|         5.45|
+|        9E|   11|  19499|        10.49|
+|        9E|   12|  20690|         9.88|
+|        AA|    1|  73598|         6.93|
+|        AA|    2|  68389|         7.39|
+|        AA|    3|  78208|         6.23|
+|        AA|    4|  74384|         6.67|
+|        AA|    5|  77957|        11.32|
+|        AA|    6|  78363|        13.99|
+|        AA|    7|  80736|        16.91|
+|        AA|    8|  80406|        14.54|
+|        AA|    9|  75129|         9.49|
+|        AA|   10|  78963|         9.76|
+|        AA|   11|  74564|         8.47|
+|        AA|   12|  76121|         8.09|
++----------+-----+-------+-------------+
+only showing top 24 rows
+[time] 1.15 s
+
+--- В1. Те саме у вигляді таблиці авіакомпанія × місяць
+SELECT * FROM (SELECT OP_CARRIER, MONTH(FL_DATE) AS m, DEP_DELAY FROM flights)
+PIVOT (ROUND(AVG(DEP_DELAY), 1) FOR m IN (1,2,3,4,5,6,7,8,9,10,11,12))
+ORDER BY OP_CARRIER
++----------+----+----+----+----+----+----+----+----+----+----+----+----+
+|OP_CARRIER|   1|   2|   3|   4|   5|   6|   7|   8|   9|  10|  11|  12|
++----------+----+----+----+----+----+----+----+----+----+----+----+----+
+|        9E|12.4|13.4| 8.7|12.1| 8.8|11.1|13.4|15.9| 7.7| 5.4|10.5| 9.9|
+|        AA| 6.9| 7.4| 6.2| 6.7|11.3|14.0|16.9|14.5| 9.5| 9.8| 8.5| 8.1|
+|        AS|-2.2|-1.1|-1.2| 1.7| 2.7| 2.6| 3.2| 8.0| 0.4| 3.4| 5.2| 2.9|
+|        B6|20.4|11.6|17.6|19.3|15.6|13.9|20.9|22.7| 9.0| 7.9|15.7|14.9|
+|        DL| 9.7| 6.6| 6.0| 5.8| 6.8|13.0|11.0|10.5| 4.1| 3.2| 7.7| 4.1|
+|        EV|13.6|13.8| 8.5| 8.9| 8.6|12.6|12.5|14.8|11.8|12.0|16.5|16.3|
+|        F9|16.0|16.5|10.7|16.3|20.0|30.1|27.5|26.4|22.4|18.5|16.2|13.6|
+|        G4|10.4|11.2|11.6|11.6|16.5|20.7|20.8|11.4| 7.2| 8.5|10.0| 8.8|
+|        HA| 1.7| 5.8| 2.4| 1.6| 0.2| 0.4|-0.7| 1.2|-0.7| 0.0|-1.2| 0.9|
+|        MQ| 8.8|10.3| 3.2| 4.9| 9.1|12.8| 9.9| 9.5| 5.7| 5.1| 6.6| 7.4|
+|        NK| 5.6|10.1| 5.4| 9.7|11.8|13.1|16.8|18.1| 7.9| 3.1| 7.8| 6.7|
+|        OH|13.8|15.4| 9.0| 9.3|14.0|22.0|15.0|14.7| 8.4| 6.1| 9.6| 8.2|
+|        OO|15.1|12.2| 6.8| 5.6|10.3|11.9|10.1|14.2| 6.1| 6.8|10.4|11.9|
+|        UA| 5.9| 5.3| 6.5| 7.2|11.5|13.9|15.5|18.5| 7.6| 6.3|10.8| 8.6|
+|        VX| 2.8| 3.1|12.3|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|
+|        WN| 8.0|11.1|11.1|12.5|13.9|13.1|15.0|12.2| 7.3| 8.0| 9.7|11.3|
+|        YV| 8.9|12.4| 3.8| 4.7| 8.6|10.8|14.0|13.9|15.9|15.2|11.0|13.2|
+|        YX| 7.3| 5.7| 4.5| 7.0| 7.7|10.6|10.8|10.9| 5.8| 4.6| 7.3| 5.3|
++----------+----+----+----+----+----+----+----+----+----+----+----+----+
+
+[time] 0.95 s
+
+--- В2. Найгірші комбінації авіакомпанія + аеропорт (≥ 500 рейсів)
+SELECT OP_CARRIER, ORIGIN,
+       COUNT(*)                                              AS flights,
+       ROUND(AVG(DEP_DELAY), 2)                              AS avg_dep_delay,
+       ROUND(100.0 * AVG(CASE WHEN DEP_DELAY > 15 THEN 1 ELSE 0 END), 1) AS pct_delayed_15
+FROM flights
+WHERE CANCELLED = 0
+GROUP BY OP_CARRIER, ORIGIN
+HAVING COUNT(*) >= 500
+ORDER BY avg_dep_delay DESC
+LIMIT 10
++----------+------+-------+-------------+--------------+
+|OP_CARRIER|ORIGIN|flights|avg_dep_delay|pct_delayed_15|
++----------+------+-------+-------------+--------------+
+|        EV|   BTV|    507|         36.1|          39.6|
+|        EV|   PWM|    845|        33.51|          34.3|
+|        OO|   RDU|   2524|        31.76|          29.1|
+|        EV|   IND|   1697|        30.82|          31.2|
+|        EV|   DTW|   1562|        29.51|          25.8|
+|        EV|   BNA|    815|        29.19|          31.9|
+|        B6|   ORD|   2481|        29.04|          39.8|
+|        EV|   MSP|    631|        28.77|          23.3|
+|        EV|   GSO|    841|        28.46|          34.1|
+|        OO|   EWR|   1532|        28.41|          32.6|
++----------+------+-------+-------------+--------------+
+
+[time] 1.70 s
+
+--- В3. Порівняння SQL і DataFrame API для запиту В1
+[time] 1.4 SQL monthly: 0.92 s
+[time] 1.4 DataFrame monthly: 0.86 s
+Рядків SQL: 207, DataFrame: 207; результати ідентичні: True; різниця (exceptAll в обидва боки): 0
+Фізичні плани SQL і DataFrame однакові (без урахування id виразів): True
+
+Фізичний план (SQL):
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [OP_CARRIER#18 ASC NULLS FIRST, month#19516 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(OP_CARRIER#18 ASC NULLS FIRST, month#19516 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=2382]
+      +- HashAggregate(keys=[OP_CARRIER#18, _groupingexpression#19821], functions=[count(1), avg(DEP_DELAY#24)])
+         +- Exchange hashpartitioning(OP_CARRIER#18, _groupingexpression#19821, 16), ENSURE_REQUIREMENTS, [plan_id=2379]
+            +- HashAggregate(keys=[OP_CARRIER#18, _groupingexpression#19821], functions=[partial_count(1), partial_avg(DEP_DELAY#24)])
+               +- Project [OP_CARRIER#18, DEP_DELAY#24, month(FL_DATE#17) AS _groupingexpression#19821]
+                  +- InMemoryTableScan [DEP_DELAY#24, FL_DATE#17, OP_CARRIER#18]
+                        +- InMemoryRelation [FL_DATE#17, OP_CARRIER#18, OP_CARRIER_FL_NUM#19, ORIGIN#20, DEST#21, CRS_DEP_TIME#22, DEP_TIME#23, DEP_DELAY#24, TAXI_OUT#25, WHEELS_OFF#26, WHEELS_ON#27, TAXI_IN#28, CRS_ARR_TIME#29, ARR_TIME#30, ARR_DELAY#31, CANCELLED#32, CANCELLATION_CODE#33, DIVERTED#34, CRS_ELAPSED_TIME#35, ACTUAL_ELAPSED_TIME#36, AIR_TIME#37, DISTANCE#38, CARRIER_DELAY#39, WEATHER_DELAY#40, NAS_DELAY#41, ... 5 more fields], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              +- *(1) Project [FL_DATE#17, OP_CARRIER#18, OP_CARRIER_FL_NUM#19, ORIGIN#20, DEST#21, CRS_DEP_TIME#22, DEP_TIME#23, DEP_DELAY#24, TAXI_OUT#25, WHEELS_OFF#26, WHEELS_ON#27, TAXI_IN#28, CRS_ARR_TIME#29, ARR_TIME#30, ARR_DELAY#31, CANCELLED#32, CANCELLATION_CODE#33, DIVERTED#34, CRS_ELAPSED_TIME#35, ACTUAL_ELAPSED_TIME#36, AIR_TIME#37, DISTANCE#38, CARRIER_DELAY#39, WEATHER_DELAY#40, NAS_DELAY#41, ... 5 more fields]
+                                 +- FileScan csv [FL_DATE#17,OP_CARRIER#18,OP_CARRIER_FL_NUM#19,ORIGIN#20,DEST#21,CRS_DEP_TIME#22,DEP_TIME#23,DEP_DELAY#24,TAXI_OUT#25,WHEELS_OFF#26,WHEELS_ON#27,TAXI_IN#28,CRS_ARR_TIME#29,ARR_TIME#30,ARR_DELAY#31,CANCELLED#32,CANCELLATION_CODE#33,DIVERTED#34,CRS_ELAPSED_TIME#35,ACTUAL_ELAPSED_TIME#36,AIR_TIME#37,DISTANCE#38,CARRIER_DELAY#39,WEATHER_DELAY#40,NAS_DELAY#41,... 2 more fields] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/claude/lab7/airline_analysis/data/2018.csv.gz], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<FL_DATE:date,OP_CARRIER:string,OP_CARRIER_FL_NUM:int,ORIGIN:string,DEST:string,CRS_DEP_TIM...
+
+
+
+================================================================================
+Завдання 1.5. Збереження результатів у Parquet
+================================================================================
+[time] 1.5 write parquet: 2.02 s
+Створено 11 партицій:
+  output/year=2018/carrier=9E/  (1 файл(и), 23.7 KB)
+  output/year=2018/carrier=AA/  (1 файл(и), 16.5 KB)
+  output/year=2018/carrier=AS/  (1 файл(и), 7.1 KB)
+  output/year=2018/carrier=B6/  (1 файл(и), 42.8 KB)
+  output/year=2018/carrier=DL/  (1 файл(и), 28.1 KB)
+  output/year=2018/carrier=HA/  (1 файл(и), 2.7 KB)
+  output/year=2018/carrier=MQ/  (1 файл(и), 9.6 KB)
+  output/year=2018/carrier=OH/  (1 файл(и), 3.3 KB)
+  output/year=2018/carrier=OO/  (1 файл(и), 6.1 KB)
+  output/year=2018/carrier=VX/  (1 файл(и), 3.7 KB)
+  output/year=2018/carrier=YX/  (1 файл(и), 6.1 KB)
+[time] 1.5 read back: 0.18 s
+root
+ |-- FL_DATE: date (nullable = true)
+ |-- OP_CARRIER: string (nullable = true)
+ |-- ORIGIN: string (nullable = true)
+ |-- DEST: string (nullable = true)
+ |-- DEP_DELAY: double (nullable = true)
+ |-- ARR_DELAY: double (nullable = true)
+ |-- DISTANCE: double (nullable = true)
+ |-- year: integer (nullable = true)
+ |-- carrier: string (nullable = true)
+
+Записів збережено: 23,476, зчитано: 23,476; кількості по партиціях збігаються: True; рядків, що відрізняються: 0
+Partition pruning (carrier = 'B6'): PartitionFilters: [isnotnull(carrier#25307), (carrier#25307 = B6)]; записів: 9,188
+
+Час виконання рівня 1: 116.4 с

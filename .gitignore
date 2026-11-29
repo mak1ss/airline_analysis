@@ -1,3 +1,43 @@
+# дані завантажуються скриптом src/download_data.py
+data/*.csv
+data/*.csv.gz
+data/raw/
+# проміжний кеш очищених даних
+output/_clean_*/
+# службові файли Spark / Python
+**/_SUCCESS
+**/.*.crc
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+.venv/
+.idea/
+.vscode/
+
+# --- Python (GitHub template) ---
+# дані завантажуються скриптом src/download_data.py
+data/*.csv
+data/*.csv.gz
+data/raw/
+# проміжний кеш очищених даних
+output/_clean_*/
+# службові файли Spark / Python
+**/_SUCCESS
+**/.*.crc
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+.venv/
+.idea/
+.vscode/
+
+# --- Python (GitHub template) ---
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +261,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# журнали виконання рівнів — частина звіту
+!docs/logs/*.log

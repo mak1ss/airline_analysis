@@ -1,0 +1,2559 @@
+{
+ "level1": {
+  "spark": {
+   "version": "4.0.0",
+   "cores": 2,
+   "app": "AirlineAnalysis"
+  },
+  "load": {
+   "rows": 7213446,
+   "columns": 27,
+   "column_names": [
+    "FL_DATE",
+    "OP_CARRIER",
+    "OP_CARRIER_FL_NUM",
+    "ORIGIN",
+    "DEST",
+    "CRS_DEP_TIME",
+    "DEP_TIME",
+    "DEP_DELAY",
+    "TAXI_OUT",
+    "WHEELS_OFF",
+    "WHEELS_ON",
+    "TAXI_IN",
+    "CRS_ARR_TIME",
+    "ARR_TIME",
+    "ARR_DELAY",
+    "CANCELLED",
+    "CANCELLATION_CODE",
+    "DIVERTED",
+    "CRS_ELAPSED_TIME",
+    "ACTUAL_ELAPSED_TIME",
+    "AIR_TIME",
+    "DISTANCE",
+    "CARRIER_DELAY",
+    "WEATHER_DELAY",
+    "NAS_DELAY",
+    "SECURITY_DELAY",
+    "LATE_AIRCRAFT_DELAY"
+   ],
+   "validation": {
+    "rows": 7213446,
+    "null_FL_DATE": 0,
+    "null_OP_CARRIER": 0,
+    "null_ORIGIN": 0,
+    "null_DEST": 0,
+    "null_CRS_DEP_TIME": 0,
+    "null_CANCELLED": 0,
+    "null_DISTANCE": 0,
+    "date_out_of_year": 0,
+    "date_min": "2018-01-01",
+    "date_max": "2018-12-31",
+    "bad_dep_time": 0,
+    "bad_distance": 0,
+    "bad_dep_delay": 0,
+    "not_cancelled_no_dep_delay": 4743,
+    "cancelled_with_dep_delay": 4093,
+    "bad_cancelled_flag": 0,
+    "origin_eq_dest": 0
+   },
+   "date_time_cols": {
+    "FL_DATE": "date",
+    "DEP_TS": "timestamp",
+    "ARR_TS": "timestamp",
+    "CRS_DEP_TS": "timestamp"
+   }
+  },
+  "select": {
+   "jfk_total": 129684,
+   "jfk_delayed": 23476,
+   "min_delay": 16.0
+  },
+  "sql_unique_carriers": 18,
+  "sql_top5": [
+   {
+    "OP_CARRIER": "WN",
+    "flights": 1352552,
+    "pct_of_total": "18.75"
+   },
+   {
+    "OP_CARRIER": "DL",
+    "flights": 949283,
+    "pct_of_total": "13.16"
+   },
+   {
+    "OP_CARRIER": "AA",
+    "flights": 916818,
+    "pct_of_total": "12.71"
+   },
+   {
+    "OP_CARRIER": "OO",
+    "flights": 774137,
+    "pct_of_total": "10.73"
+   },
+   {
+    "OP_CARRIER": "UA",
+    "flights": 621565,
+    "pct_of_total": "8.62"
+   }
+  ],
+  "sql_carriers": [
+   {
+    "OP_CARRIER": "F9",
+    "flights": 120035,
+    "flights_with_dep_delay": 117747,
+    "avg_dep_delay": 19.68,
+    "avg_arr_delay": 14.21
+   },
+   {
+    "OP_CARRIER": "B6",
+    "flights": 305010,
+    "flights_with_dep_delay": 298738,
+    "avg_dep_delay": 15.87,
+    "avg_arr_delay": 11.43
+   },
+   {
+    "OP_CARRIER": "G4",
+    "flights": 96221,
+    "flights_with_dep_delay": 95473,
+    "avg_dep_delay": 12.92,
+    "avg_arr_delay": 9.98
+   },
+   {
+    "OP_CARRIER": "EV",
+    "flights": 202890,
+    "flights_with_dep_delay": 197324,
+    "avg_dep_delay": 12.32,
+    "avg_arr_delay": 8.8
+   },
+   {
+    "OP_CARRIER": "OH",
+    "flights": 278457,
+    "flights_with_dep_delay": 266907,
+    "avg_dep_delay": 12.04,
+    "avg_arr_delay": 8.24
+   },
+   {
+    "OP_CARRIER": "YV",
+    "flights": 215138,
+    "flights_with_dep_delay": 209799,
+    "avg_dep_delay": 11.23,
+    "avg_arr_delay": 8.85
+   },
+   {
+    "OP_CARRIER": "WN",
+    "flights": 1352552,
+    "flights_with_dep_delay": 1334479,
+    "avg_dep_delay": 11.14,
+    "avg_arr_delay": 4.52
+   },
+   {
+    "OP_CARRIER": "9E",
+    "flights": 245917,
+    "flights_with_dep_delay": 235061,
+    "avg_dep_delay": 10.73,
+    "avg_arr_delay": 4.45
+   },
+   {
+    "OP_CARRIER": "OO",
+    "flights": 774137,
+    "flights_with_dep_delay": 764072,
+    "avg_dep_delay": 10.11,
+    "avg_arr_delay": 7.04
+   },
+   {
+    "OP_CARRIER": "AA",
+    "flights": 916818,
+    "flights_with_dep_delay": 902562,
+    "avg_dep_delay": 10.08,
+    "avg_arr_delay": 5.43
+   },
+   {
+    "OP_CARRIER": "UA",
+    "flights": 621565,
+    "flights_with_dep_delay": 616882,
+    "avg_dep_delay": 10.06,
+    "avg_arr_delay": 5.76
+   },
+   {
+    "OP_CARRIER": "NK",
+    "flights": 176178,
+    "flights_with_dep_delay": 174510,
+    "avg_dep_delay": 9.87,
+    "avg_arr_delay": 5.17
+   },
+   {
+    "OP_CARRIER": "MQ",
+    "flights": 296001,
+    "flights_with_dep_delay": 286014,
+    "avg_dep_delay": 7.77,
+    "avg_arr_delay": 5.36
+   },
+   {
+    "OP_CARRIER": "DL",
+    "flights": 949283,
+    "flights_with_dep_delay": 945888,
+    "avg_dep_delay": 7.46,
+    "avg_arr_delay": -0.29
+   },
+   {
+    "OP_CARRIER": "YX",
+    "flights": 316090,
+    "flights_with_dep_delay": 306358,
+    "avg_dep_delay": 7.34,
+    "avg_arr_delay": 3.08
+   },
+   {
+    "OP_CARRIER": "VX",
+    "flights": 17670,
+    "flights_with_dep_delay": 17242,
+    "avg_dep_delay": 6.33,
+    "avg_arr_delay": 1.73
+   },
+   {
+    "OP_CARRIER": "AS",
+    "flights": 245761,
+    "flights_with_dep_delay": 243670,
+    "avg_dep_delay": 2.48,
+    "avg_arr_delay": -0.5
+   },
+   {
+    "OP_CARRIER": "HA",
+    "flights": 83723,
+    "flights_with_dep_delay": 83486,
+    "avg_dep_delay": 0.91,
+    "avg_arr_delay": 0.85
+   }
+  ],
+  "sql_worst3": [
+   {
+    "OP_CARRIER": "F9",
+    "avg_arr_delay": 14.21,
+    "flights": 117523
+   },
+   {
+    "OP_CARRIER": "B6",
+    "avg_arr_delay": 11.43,
+    "flights": 297758
+   },
+   {
+    "OP_CARRIER": "G4",
+    "avg_arr_delay": 9.98,
+    "flights": 95192
+   }
+  ],
+  "sql_worst_origins": [
+   {
+    "ORIGIN": "TTN",
+    "flights": 2603,
+    "avg_dep_delay": 25.31,
+    "avg_arr_delay": 20.37
+   },
+   {
+    "ORIGIN": "EGE",
+    "flights": 2154,
+    "avg_dep_delay": 21.95,
+    "avg_arr_delay": 16.29
+   },
+   {
+    "ORIGIN": "BLV",
+    "flights": 1019,
+    "avg_dep_delay": 21.37,
+    "avg_arr_delay": 18.68
+   },
+   {
+    "ORIGIN": "SWF",
+    "flights": 1791,
+    "avg_dep_delay": 19.9,
+    "avg_arr_delay": 17.42
+   },
+   {
+    "ORIGIN": "LCK",
+    "flights": 1084,
+    "avg_dep_delay": 19.77,
+    "avg_arr_delay": 17.67
+   },
+   {
+    "ORIGIN": "MEI",
+    "flights": 1093,
+    "avg_dep_delay": 18.26,
+    "avg_arr_delay": 15.12
+   },
+   {
+    "ORIGIN": "MQT",
+    "flights": 1352,
+    "avg_dep_delay": 16.53,
+    "avg_arr_delay": 14.73
+   },
+   {
+    "ORIGIN": "LYH",
+    "flights": 1066,
+    "avg_dep_delay": 15.69,
+    "avg_arr_delay": 9.47
+   },
+   {
+    "ORIGIN": "HPN",
+    "flights": 9875,
+    "avg_dep_delay": 15.68,
+    "avg_arr_delay": 11.33
+   },
+   {
+    "ORIGIN": "BQN",
+    "flights": 1960,
+    "avg_dep_delay": 15.66,
+    "avg_arr_delay": 8.07
+   }
+  ],
+  "sql_top_origins": [
+   {
+    "ORIGIN": "ATL",
+    "flights": 390046,
+    "pct_of_total": "5.41"
+   },
+   {
+    "ORIGIN": "ORD",
+    "flights": 332953,
+    "pct_of_total": "4.62"
+   },
+   {
+    "ORIGIN": "DFW",
+    "flights": 279298,
+    "pct_of_total": "3.87"
+   },
+   {
+    "ORIGIN": "DEN",
+    "flights": 235989,
+    "pct_of_total": "3.27"
+   },
+   {
+    "ORIGIN": "CLT",
+    "flights": 233317,
+    "pct_of_total": "3.23"
+   }
+  ],
+  "sql_pivot": [
+   {
+    "OP_CARRIER": "9E",
+    "1": 12.4,
+    "2": 13.4,
+    "3": 8.7,
+    "4": 12.1,
+    "5": 8.8,
+    "6": 11.1,
+    "7": 13.4,
+    "8": 15.9,
+    "9": 7.7,
+    "10": 5.4,
+    "11": 10.5,
+    "12": 9.9
+   },
+   {
+    "OP_CARRIER": "AA",
+    "1": 6.9,
+    "2": 7.4,
+    "3": 6.2,
+    "4": 6.7,
+    "5": 11.3,
+    "6": 14.0,
+    "7": 16.9,
+    "8": 14.5,
+    "9": 9.5,
+    "10": 9.8,
+    "11": 8.5,
+    "12": 8.1
+   },
+   {
+    "OP_CARRIER": "AS",
+    "1": -2.2,
+    "2": -1.1,
+    "3": -1.2,
+    "4": 1.7,
+    "5": 2.7,
+    "6": 2.6,
+    "7": 3.2,
+    "8": 8.0,
+    "9": 0.4,
+    "10": 3.4,
+    "11": 5.2,
+    "12": 2.9
+   },
+   {
+    "OP_CARRIER": "B6",
+    "1": 20.4,
+    "2": 11.6,
+    "3": 17.6,
+    "4": 19.3,
+    "5": 15.6,
+    "6": 13.9,
+    "7": 20.9,
+    "8": 22.7,
+    "9": 9.0,
+    "10": 7.9,
+    "11": 15.7,
+    "12": 14.9
+   },
+   {
+    "OP_CARRIER": "DL",
+    "1": 9.7,
+    "2": 6.6,
+    "3": 6.0,
+    "4": 5.8,
+    "5": 6.8,
+    "6": 13.0,
+    "7": 11.0,
+    "8": 10.5,
+    "9": 4.1,
+    "10": 3.2,
+    "11": 7.7,
+    "12": 4.1
+   },
+   {
+    "OP_CARRIER": "EV",
+    "1": 13.6,
+    "2": 13.8,
+    "3": 8.5,
+    "4": 8.9,
+    "5": 8.6,
+    "6": 12.6,
+    "7": 12.5,
+    "8": 14.8,
+    "9": 11.8,
+    "10": 12.0,
+    "11": 16.5,
+    "12": 16.3
+   },
+   {
+    "OP_CARRIER": "F9",
+    "1": 16.0,
+    "2": 16.5,
+    "3": 10.7,
+    "4": 16.3,
+    "5": 20.0,
+    "6": 30.1,
+    "7": 27.5,
+    "8": 26.4,
+    "9": 22.4,
+    "10": 18.5,
+    "11": 16.2,
+    "12": 13.6
+   },
+   {
+    "OP_CARRIER": "G4",
+    "1": 10.4,
+    "2": 11.2,
+    "3": 11.6,
+    "4": 11.6,
+    "5": 16.5,
+    "6": 20.7,
+    "7": 20.8,
+    "8": 11.4,
+    "9": 7.2,
+    "10": 8.5,
+    "11": 10.0,
+    "12": 8.8
+   },
+   {
+    "OP_CARRIER": "HA",
+    "1": 1.7,
+    "2": 5.8,
+    "3": 2.4,
+    "4": 1.6,
+    "5": 0.2,
+    "6": 0.4,
+    "7": -0.7,
+    "8": 1.2,
+    "9": -0.7,
+    "10": 0.0,
+    "11": -1.2,
+    "12": 0.9
+   },
+   {
+    "OP_CARRIER": "MQ",
+    "1": 8.8,
+    "2": 10.3,
+    "3": 3.2,
+    "4": 4.9,
+    "5": 9.1,
+    "6": 12.8,
+    "7": 9.9,
+    "8": 9.5,
+    "9": 5.7,
+    "10": 5.1,
+    "11": 6.6,
+    "12": 7.4
+   },
+   {
+    "OP_CARRIER": "NK",
+    "1": 5.6,
+    "2": 10.1,
+    "3": 5.4,
+    "4": 9.7,
+    "5": 11.8,
+    "6": 13.1,
+    "7": 16.8,
+    "8": 18.1,
+    "9": 7.9,
+    "10": 3.1,
+    "11": 7.8,
+    "12": 6.7
+   },
+   {
+    "OP_CARRIER": "OH",
+    "1": 13.8,
+    "2": 15.4,
+    "3": 9.0,
+    "4": 9.3,
+    "5": 14.0,
+    "6": 22.0,
+    "7": 15.0,
+    "8": 14.7,
+    "9": 8.4,
+    "10": 6.1,
+    "11": 9.6,
+    "12": 8.2
+   },
+   {
+    "OP_CARRIER": "OO",
+    "1": 15.1,
+    "2": 12.2,
+    "3": 6.8,
+    "4": 5.6,
+    "5": 10.3,
+    "6": 11.9,
+    "7": 10.1,
+    "8": 14.2,
+    "9": 6.1,
+    "10": 6.8,
+    "11": 10.4,
+    "12": 11.9
+   },
+   {
+    "OP_CARRIER": "UA",
+    "1": 5.9,
+    "2": 5.3,
+    "3": 6.5,
+    "4": 7.2,
+    "5": 11.5,
+    "6": 13.9,
+    "7": 15.5,
+    "8": 18.5,
+    "9": 7.6,
+    "10": 6.3,
+    "11": 10.8,
+    "12": 8.6
+   },
+   {
+    "OP_CARRIER": "VX",
+    "1": 2.8,
+    "2": 3.1,
+    "3": 12.3,
+    "4": null,
+    "5": null,
+    "6": null,
+    "7": null,
+    "8": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "12": null
+   },
+   {
+    "OP_CARRIER": "WN",
+    "1": 8.0,
+    "2": 11.1,
+    "3": 11.1,
+    "4": 12.5,
+    "5": 13.9,
+    "6": 13.1,
+    "7": 15.0,
+    "8": 12.2,
+    "9": 7.3,
+    "10": 8.0,
+    "11": 9.7,
+    "12": 11.3
+   },
+   {
+    "OP_CARRIER": "YV",
+    "1": 8.9,
+    "2": 12.4,
+    "3": 3.8,
+    "4": 4.7,
+    "5": 8.6,
+    "6": 10.8,
+    "7": 14.0,
+    "8": 13.9,
+    "9": 15.9,
+    "10": 15.2,
+    "11": 11.0,
+    "12": 13.2
+   },
+   {
+    "OP_CARRIER": "YX",
+    "1": 7.3,
+    "2": 5.7,
+    "3": 4.5,
+    "4": 7.0,
+    "5": 7.7,
+    "6": 10.6,
+    "7": 10.8,
+    "8": 10.9,
+    "9": 5.8,
+    "10": 4.6,
+    "11": 7.3,
+    "12": 5.3
+   }
+  ],
+  "sql_worst_combos": [
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "BTV",
+    "flights": 507,
+    "avg_dep_delay": 36.1,
+    "pct_delayed_15": 39.6
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "PWM",
+    "flights": 845,
+    "avg_dep_delay": 33.51,
+    "pct_delayed_15": 34.3
+   },
+   {
+    "OP_CARRIER": "OO",
+    "ORIGIN": "RDU",
+    "flights": 2524,
+    "avg_dep_delay": 31.76,
+    "pct_delayed_15": 29.1
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "IND",
+    "flights": 1697,
+    "avg_dep_delay": 30.82,
+    "pct_delayed_15": 31.2
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "DTW",
+    "flights": 1562,
+    "avg_dep_delay": 29.51,
+    "pct_delayed_15": 25.8
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "BNA",
+    "flights": 815,
+    "avg_dep_delay": 29.19,
+    "pct_delayed_15": 31.9
+   },
+   {
+    "OP_CARRIER": "B6",
+    "ORIGIN": "ORD",
+    "flights": 2481,
+    "avg_dep_delay": 29.04,
+    "pct_delayed_15": 39.8
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "MSP",
+    "flights": 631,
+    "avg_dep_delay": 28.77,
+    "pct_delayed_15": 23.3
+   },
+   {
+    "OP_CARRIER": "EV",
+    "ORIGIN": "GSO",
+    "flights": 841,
+    "avg_dep_delay": 28.46,
+    "pct_delayed_15": 34.1
+   },
+   {
+    "OP_CARRIER": "OO",
+    "ORIGIN": "EWR",
+    "flights": 1532,
+    "avg_dep_delay": 28.41,
+    "pct_delayed_15": 32.6
+   }
+  ],
+  "sql_vs_df": {
+   "rows": 207,
+   "identical": true,
+   "diff": 0,
+   "same_plan": true
+  },
+  "parquet": {
+   "partitions": [
+    "output/year=2018/carrier=9E",
+    "output/year=2018/carrier=AA",
+    "output/year=2018/carrier=AS",
+    "output/year=2018/carrier=B6",
+    "output/year=2018/carrier=DL",
+    "output/year=2018/carrier=HA",
+    "output/year=2018/carrier=MQ",
+    "output/year=2018/carrier=OH",
+    "output/year=2018/carrier=OO",
+    "output/year=2018/carrier=VX",
+    "output/year=2018/carrier=YX"
+   ],
+   "saved": 23476,
+   "read": 23476,
+   "diff_rows": 0,
+   "by_carrier": {
+    "DL": 5105,
+    "B6": 9188,
+    "9E": 4008,
+    "MQ": 1063,
+    "AA": 2498,
+    "AS": 601,
+    "VX": 126,
+    "YX": 396,
+    "OH": 78,
+    "HA": 39,
+    "OO": 374
+   },
+   "partition_filter": "PartitionFilters: [isnotnull(carrier#25307), (carrier#25307 = B6)]"
+  },
+  "level_seconds": 116.4,
+  "timings": {
+   "1.1 create SparkSession": 5.073,
+   "1.2 read CSV (header, inferSchema)": 23.425,
+   "1.2 count": 3.05,
+   "1.2 validation": 2.14,
+   "1.3 select+filter count": 0.467,
+   "1.4 SQL monthly": 0.917,
+   "1.4 DataFrame monthly": 0.859,
+   "1.5 write parquet": 2.022,
+   "1.5 read back": 0.178
+  }
+ },
+ "level2": {
+  "airports": {
+   "n": 358,
+   "top20": [
+    {
+     "airport_code": "ATL",
+     "total_flights": 780125,
+     "departures": 390046,
+     "arrivals": 390079,
+     "avg_dep_delay": 9.6,
+     "max_arr_delay": 2108.0,
+     "cancellation_rate": 0.65,
+     "avg_arr_delay": 2.91,
+     "pct_dep_delayed_15": 17.3
+    },
+    {
+     "airport_code": "ORD",
+     "total_flights": 665895,
+     "departures": 332953,
+     "arrivals": 332942,
+     "avg_dep_delay": 12.35,
+     "max_arr_delay": 1861.0,
+     "cancellation_rate": 2.14,
+     "avg_arr_delay": 8.09,
+     "pct_dep_delayed_15": 20.2
+    },
+    {
+     "airport_code": "DFW",
+     "total_flights": 558570,
+     "departures": 279298,
+     "arrivals": 279272,
+     "avg_dep_delay": 12.1,
+     "max_arr_delay": 1866.0,
+     "cancellation_rate": 1.92,
+     "avg_arr_delay": 6.31,
+     "pct_dep_delayed_15": 20.1
+    },
+    {
+     "airport_code": "DEN",
+     "total_flights": 472009,
+     "departures": 235989,
+     "arrivals": 236020,
+     "avg_dep_delay": 10.38,
+     "max_arr_delay": 1523.0,
+     "cancellation_rate": 0.68,
+     "avg_arr_delay": 3.13,
+     "pct_dep_delayed_15": 18.6
+    },
+    {
+     "airport_code": "CLT",
+     "total_flights": 466626,
+     "departures": 233317,
+     "arrivals": 233309,
+     "avg_dep_delay": 10.75,
+     "max_arr_delay": 1338.0,
+     "cancellation_rate": 2.59,
+     "avg_arr_delay": 3.03,
+     "pct_dep_delayed_15": 18.7
+    },
+    {
+     "airport_code": "LAX",
+     "total_flights": 443002,
+     "departures": 221486,
+     "arrivals": 221516,
+     "avg_dep_delay": 8.3,
+     "max_arr_delay": 1594.0,
+     "cancellation_rate": 0.86,
+     "avg_arr_delay": 1.92,
+     "pct_dep_delayed_15": 17.1
+    },
+    {
+     "airport_code": "SFO",
+     "total_flights": 351788,
+     "departures": 175849,
+     "arrivals": 175939,
+     "avg_dep_delay": 10.9,
+     "max_arr_delay": 1445.0,
+     "cancellation_rate": 1.37,
+     "avg_arr_delay": 9.43,
+     "pct_dep_delayed_15": 19.9
+    },
+    {
+     "airport_code": "PHX",
+     "total_flights": 347915,
+     "departures": 173962,
+     "arrivals": 173953,
+     "avg_dep_delay": 9.07,
+     "max_arr_delay": 1773.0,
+     "cancellation_rate": 0.75,
+     "avg_arr_delay": 4.36,
+     "pct_dep_delayed_15": 18.3
+    },
+    {
+     "airport_code": "IAH",
+     "total_flights": 347588,
+     "departures": 173806,
+     "arrivals": 173782,
+     "avg_dep_delay": 8.18,
+     "max_arr_delay": 1767.0,
+     "cancellation_rate": 1.04,
+     "avg_arr_delay": 3.92,
+     "pct_dep_delayed_15": 14.9
+    },
+    {
+     "airport_code": "LGA",
+     "total_flights": 342175,
+     "departures": 171093,
+     "arrivals": 171082,
+     "avg_dep_delay": 12.54,
+     "max_arr_delay": 1443.0,
+     "cancellation_rate": 4.07,
+     "avg_arr_delay": 9.43,
+     "pct_dep_delayed_15": 20.3
+    },
+    {
+     "airport_code": "LAS",
+     "total_flights": 322262,
+     "departures": 161113,
+     "arrivals": 161149,
+     "avg_dep_delay": 9.96,
+     "max_arr_delay": 1495.0,
+     "cancellation_rate": 0.7,
+     "avg_arr_delay": 3.55,
+     "pct_dep_delayed_15": 19.4
+    },
+    {
+     "airport_code": "MSP",
+     "total_flights": 318740,
+     "departures": 159375,
+     "arrivals": 159365,
+     "avg_dep_delay": 7.58,
+     "max_arr_delay": 1430.0,
+     "cancellation_rate": 1.03,
+     "avg_arr_delay": 1.05,
+     "pct_dep_delayed_15": 13.7
+    },
+    {
+     "airport_code": "DTW",
+     "total_flights": 315006,
+     "departures": 157518,
+     "arrivals": 157488,
+     "avg_dep_delay": 8.49,
+     "max_arr_delay": 1848.0,
+     "cancellation_rate": 0.97,
+     "avg_arr_delay": 1.82,
+     "pct_dep_delayed_15": 14.5
+    },
+    {
+     "airport_code": "BOS",
+     "total_flights": 296371,
+     "departures": 148191,
+     "arrivals": 148180,
+     "avg_dep_delay": 12.47,
+     "max_arr_delay": 1375.0,
+     "cancellation_rate": 2.59,
+     "avg_arr_delay": 8.67,
+     "pct_dep_delayed_15": 20.9
+    },
+    {
+     "airport_code": "EWR",
+     "total_flights": 287738,
+     "departures": 143875,
+     "arrivals": 143863,
+     "avg_dep_delay": 14.88,
+     "max_arr_delay": 1553.0,
+     "cancellation_rate": 3.22,
+     "avg_arr_delay": 16.65,
+     "pct_dep_delayed_15": 23.2
+    },
+    {
+     "airport_code": "SEA",
+     "total_flights": 280007,
+     "departures": 140006,
+     "arrivals": 140001,
+     "avg_dep_delay": 6.33,
+     "max_arr_delay": 1166.0,
+     "cancellation_rate": 0.47,
+     "avg_arr_delay": 2.48,
+     "pct_dep_delayed_15": 14.9
+    },
+    {
+     "airport_code": "MCO",
+     "total_flights": 276611,
+     "departures": 138296,
+     "arrivals": 138315,
+     "avg_dep_delay": 13.35,
+     "max_arr_delay": 1396.0,
+     "cancellation_rate": 1.05,
+     "avg_arr_delay": 6.85,
+     "pct_dep_delayed_15": 21.1
+    },
+    {
+     "airport_code": "DCA",
+     "total_flights": 265035,
+     "departures": 132517,
+     "arrivals": 132518,
+     "avg_dep_delay": 10.22,
+     "max_arr_delay": 1268.0,
+     "cancellation_rate": 2.91,
+     "avg_arr_delay": 5.05,
+     "pct_dep_delayed_15": 17.6
+    },
+    {
+     "airport_code": "JFK",
+     "total_flights": 259368,
+     "departures": 129684,
+     "arrivals": 129684,
+     "avg_dep_delay": 11.7,
+     "max_arr_delay": 2692.0,
+     "cancellation_rate": 2.65,
+     "avg_arr_delay": 7.26,
+     "pct_dep_delayed_15": 18.6
+    },
+    {
+     "airport_code": "PHL",
+     "total_flights": 233890,
+     "departures": 116946,
+     "arrivals": 116944,
+     "avg_dep_delay": 11.56,
+     "max_arr_delay": 2153.0,
+     "cancellation_rate": 2.76,
+     "avg_arr_delay": 6.15,
+     "pct_dep_delayed_15": 19.6
+    }
+   ],
+   "top20_share": 0.5289234160760335,
+   "worst_cancel": [
+    {
+     "airport_code": "PWM",
+     "total_flights": 24275,
+     "departures": 12137,
+     "arrivals": 12138,
+     "avg_dep_delay": 11.92,
+     "max_arr_delay": 931.0,
+     "cancellation_rate": 4.07,
+     "avg_arr_delay": 7.47,
+     "pct_dep_delayed_15": 17.7
+    },
+    {
+     "airport_code": "LGA",
+     "total_flights": 342175,
+     "departures": 171093,
+     "arrivals": 171082,
+     "avg_dep_delay": 12.54,
+     "max_arr_delay": 1443.0,
+     "cancellation_rate": 4.07,
+     "avg_arr_delay": 9.43,
+     "pct_dep_delayed_15": 20.3
+    },
+    {
+     "airport_code": "CHS",
+     "total_flights": 47887,
+     "departures": 23941,
+     "arrivals": 23946,
+     "avg_dep_delay": 9.33,
+     "max_arr_delay": 1336.0,
+     "cancellation_rate": 3.76,
+     "avg_arr_delay": 3.85,
+     "pct_dep_delayed_15": 16.3
+    },
+    {
+     "airport_code": "ORF",
+     "total_flights": 45577,
+     "departures": 22785,
+     "arrivals": 22792,
+     "avg_dep_delay": 12.58,
+     "max_arr_delay": 1182.0,
+     "cancellation_rate": 3.7,
+     "avg_arr_delay": 7.94,
+     "pct_dep_delayed_15": 18.2
+    },
+    {
+     "airport_code": "EWR",
+     "total_flights": 287738,
+     "departures": 143875,
+     "arrivals": 143863,
+     "avg_dep_delay": 14.88,
+     "max_arr_delay": 1553.0,
+     "cancellation_rate": 3.22,
+     "avg_arr_delay": 16.65,
+     "pct_dep_delayed_15": 23.2
+    }
+   ]
+  },
+  "cancel_codes": [
+   {
+    "CANCELLATION_CODE": "B",
+    "count": 61984,
+    "pct": 53.2,
+    "reason": "Погода"
+   },
+   {
+    "CANCELLATION_CODE": "A",
+    "count": 29484,
+    "pct": 25.3,
+    "reason": "Авіакомпанія"
+   },
+   {
+    "CANCELLATION_CODE": "C",
+    "count": 25072,
+    "pct": 21.5,
+    "reason": "Національна авіасистема (NAS)"
+   },
+   {
+    "CANCELLATION_CODE": "D",
+    "count": 44,
+    "pct": 0.0,
+    "reason": "Безпека"
+   }
+  ],
+  "monthly": [
+   {
+    "month": 1,
+    "flights": 570118,
+    "days": 31,
+    "avg_dep_delay": 9.49,
+    "cancel_rate": 3.01,
+    "avg_flights_per_day": 18391.0
+   },
+   {
+    "month": 2,
+    "flights": 520731,
+    "days": 28,
+    "avg_dep_delay": 9.39,
+    "cancel_rate": 1.72,
+    "avg_flights_per_day": 18598.0
+   },
+   {
+    "month": 3,
+    "flights": 611987,
+    "days": 31,
+    "avg_dep_delay": 7.64,
+    "cancel_rate": 2.82,
+    "avg_flights_per_day": 19742.0
+   },
+   {
+    "month": 4,
+    "flights": 596046,
+    "days": 30,
+    "avg_dep_delay": 8.45,
+    "cancel_rate": 1.05,
+    "avg_flights_per_day": 19868.0
+   },
+   {
+    "month": 5,
+    "flights": 616529,
+    "days": 31,
+    "avg_dep_delay": 10.67,
+    "cancel_rate": 1.16,
+    "avg_flights_per_day": 19888.0
+   },
+   {
+    "month": 6,
+    "flights": 626193,
+    "days": 30,
+    "avg_dep_delay": 13.06,
+    "cancel_rate": 1.71,
+    "avg_flights_per_day": 20873.0
+   },
+   {
+    "month": 7,
+    "flights": 645299,
+    "days": 31,
+    "avg_dep_delay": 13.63,
+    "cancel_rate": 1.72,
+    "avg_flights_per_day": 20816.0
+   },
+   {
+    "month": 8,
+    "flights": 644673,
+    "days": 31,
+    "avg_dep_delay": 13.74,
+    "cancel_rate": 1.92,
+    "avg_flights_per_day": 20796.0
+   },
+   {
+    "month": 9,
+    "flights": 585749,
+    "days": 30,
+    "avg_dep_delay": 7.38,
+    "cancel_rate": 1.39,
+    "avg_flights_per_day": 19525.0
+   },
+   {
+    "month": 10,
+    "flights": 616101,
+    "days": 31,
+    "avg_dep_delay": 6.99,
+    "cancel_rate": 0.73,
+    "avg_flights_per_day": 19874.0
+   },
+   {
+    "month": 11,
+    "flights": 586178,
+    "days": 30,
+    "avg_dep_delay": 9.47,
+    "cancel_rate": 1.07,
+    "avg_flights_per_day": 19539.0
+   },
+   {
+    "month": 12,
+    "flights": 593842,
+    "days": 31,
+    "avg_dep_delay": 8.99,
+    "cancel_rate": 1.14,
+    "avg_flights_per_day": 19156.0
+   }
+  ],
+  "dow": [
+   {
+    "day_of_week": 1,
+    "flights": 1085180,
+    "days": 53,
+    "avg_dep_delay": 10.87,
+    "avg_flights_per_day": 20475.0
+   },
+   {
+    "day_of_week": 2,
+    "flights": 1033078,
+    "days": 52,
+    "avg_dep_delay": 9.63,
+    "avg_flights_per_day": 19867.0
+   },
+   {
+    "day_of_week": 3,
+    "flights": 1046792,
+    "days": 52,
+    "avg_dep_delay": 8.57,
+    "avg_flights_per_day": 20131.0
+   },
+   {
+    "day_of_week": 4,
+    "flights": 1070864,
+    "days": 52,
+    "avg_dep_delay": 11.02,
+    "avg_flights_per_day": 20594.0
+   },
+   {
+    "day_of_week": 5,
+    "flights": 1078578,
+    "days": 52,
+    "avg_dep_delay": 11.69,
+    "avg_flights_per_day": 20742.0
+   },
+   {
+    "day_of_week": 6,
+    "flights": 876145,
+    "days": 52,
+    "avg_dep_delay": 7.86,
+    "avg_flights_per_day": 16849.0
+   },
+   {
+    "day_of_week": 7,
+    "flights": 1022809,
+    "days": 52,
+    "avg_dep_delay": 9.69,
+    "avg_flights_per_day": 19669.0
+   }
+  ],
+  "busiest_day": "Fri",
+  "busiest_day_total": "Mon",
+  "hourly": [
+   {
+    "hour": 0,
+    "flights": 31941,
+    "scheduled": 17792,
+    "avg_dep_delay": 9.06,
+    "pct_delayed_15": 18.7,
+    "cancel_rate": 1.11
+   },
+   {
+    "hour": 1,
+    "flights": 12452,
+    "scheduled": 6946,
+    "avg_dep_delay": 9.13,
+    "pct_delayed_15": 15.7,
+    "cancel_rate": 0.88
+   },
+   {
+    "hour": 2,
+    "flights": 3545,
+    "scheduled": 1901,
+    "avg_dep_delay": 14.74,
+    "pct_delayed_15": 24.9,
+    "cancel_rate": 1.63
+   },
+   {
+    "hour": 3,
+    "flights": 1829,
+    "scheduled": 1240,
+    "avg_dep_delay": 19.36,
+    "pct_delayed_15": 30.8,
+    "cancel_rate": 2.02
+   },
+   {
+    "hour": 4,
+    "flights": 16519,
+    "scheduled": 935,
+    "avg_dep_delay": 9.08,
+    "pct_delayed_15": 21.0,
+    "cancel_rate": 2.14
+   },
+   {
+    "hour": 5,
+    "flights": 283265,
+    "scheduled": 174204,
+    "avg_dep_delay": 1.97,
+    "pct_delayed_15": 5.5,
+    "cancel_rate": 1.83
+   },
+   {
+    "hour": 6,
+    "flights": 447535,
+    "scheduled": 514663,
+    "avg_dep_delay": 2.22,
+    "pct_delayed_15": 6.4,
+    "cancel_rate": 1.52
+   },
+   {
+    "hour": 7,
+    "flights": 433969,
+    "scheduled": 489608,
+    "avg_dep_delay": 3.16,
+    "pct_delayed_15": 8.4,
+    "cancel_rate": 1.37
+   },
+   {
+    "hour": 8,
+    "flights": 445509,
+    "scheduled": 479798,
+    "avg_dep_delay": 4.49,
+    "pct_delayed_15": 10.4,
+    "cancel_rate": 1.29
+   },
+   {
+    "hour": 9,
+    "flights": 414664,
+    "scheduled": 422519,
+    "avg_dep_delay": 5.5,
+    "pct_delayed_15": 12.2,
+    "cancel_rate": 1.27
+   },
+   {
+    "hour": 10,
+    "flights": 419471,
+    "scheduled": 437596,
+    "avg_dep_delay": 6.69,
+    "pct_delayed_15": 14.2,
+    "cancel_rate": 1.27
+   },
+   {
+    "hour": 11,
+    "flights": 438298,
+    "scheduled": 451229,
+    "avg_dep_delay": 7.98,
+    "pct_delayed_15": 15.6,
+    "cancel_rate": 1.32
+   },
+   {
+    "hour": 12,
+    "flights": 433710,
+    "scheduled": 453775,
+    "avg_dep_delay": 9.15,
+    "pct_delayed_15": 17.0,
+    "cancel_rate": 1.39
+   },
+   {
+    "hour": 13,
+    "flights": 396988,
+    "scheduled": 409040,
+    "avg_dep_delay": 10.48,
+    "pct_delayed_15": 19.1,
+    "cancel_rate": 1.43
+   },
+   {
+    "hour": 14,
+    "flights": 407749,
+    "scheduled": 420925,
+    "avg_dep_delay": 11.76,
+    "pct_delayed_15": 20.5,
+    "cancel_rate": 1.6
+   },
+   {
+    "hour": 15,
+    "flights": 421116,
+    "scheduled": 435231,
+    "avg_dep_delay": 12.84,
+    "pct_delayed_15": 21.6,
+    "cancel_rate": 1.64
+   },
+   {
+    "hour": 16,
+    "flights": 407990,
+    "scheduled": 418060,
+    "avg_dep_delay": 13.96,
+    "pct_delayed_15": 22.9,
+    "cancel_rate": 1.85
+   },
+   {
+    "hour": 17,
+    "flights": 433557,
+    "scheduled": 468888,
+    "avg_dep_delay": 15.46,
+    "pct_delayed_15": 24.5,
+    "cancel_rate": 1.97
+   },
+   {
+    "hour": 18,
+    "flights": 400370,
+    "scheduled": 411054,
+    "avg_dep_delay": 17.14,
+    "pct_delayed_15": 26.5,
+    "cancel_rate": 2.25
+   },
+   {
+    "hour": 19,
+    "flights": 381416,
+    "scheduled": 386706,
+    "avg_dep_delay": 16.78,
+    "pct_delayed_15": 26.6,
+    "cancel_rate": 2.03
+   },
+   {
+    "hour": 20,
+    "flights": 347895,
+    "scheduled": 348558,
+    "avg_dep_delay": 16.18,
+    "pct_delayed_15": 26.2,
+    "cancel_rate": 2.02
+   },
+   {
+    "hour": 21,
+    "flights": 242637,
+    "scheduled": 216207,
+    "avg_dep_delay": 15.25,
+    "pct_delayed_15": 25.7,
+    "cancel_rate": 1.89
+   },
+   {
+    "hour": 22,
+    "flights": 203976,
+    "scheduled": 196985,
+    "avg_dep_delay": 13.39,
+    "pct_delayed_15": 23.7,
+    "cancel_rate": 1.92
+   },
+   {
+    "hour": 23,
+    "flights": 74728,
+    "scheduled": 49586,
+    "avg_dep_delay": 10.16,
+    "pct_delayed_15": 20.4,
+    "cancel_rate": 1.01
+   }
+  ],
+  "heatmap": [
+   {
+    "month": 1,
+    "Mon": 94918,
+    "Tue": 93005,
+    "Wed": 94452,
+    "Thu": 77505,
+    "Fri": 77929,
+    "Sat": 60416,
+    "Sun": 71893
+   },
+   {
+    "month": 2,
+    "Mon": 78668,
+    "Tue": 75606,
+    "Wed": 76083,
+    "Thu": 78704,
+    "Fri": 79242,
+    "Sat": 61365,
+    "Sun": 71063
+   },
+   {
+    "month": 3,
+    "Mon": 81992,
+    "Tue": 80173,
+    "Wed": 81033,
+    "Thu": 102423,
+    "Fri": 102858,
+    "Sat": 84777,
+    "Sun": 78731
+   },
+   {
+    "month": 4,
+    "Mon": 103587,
+    "Tue": 79844,
+    "Wed": 80962,
+    "Thu": 82925,
+    "Fri": 83116,
+    "Sat": 66441,
+    "Sun": 99171
+   },
+   {
+    "month": 5,
+    "Mon": 82472,
+    "Tue": 100892,
+    "Wed": 102118,
+    "Thu": 104473,
+    "Fri": 83779,
+    "Sat": 66137,
+    "Sun": 76658
+   },
+   {
+    "month": 6,
+    "Mon": 86442,
+    "Tue": 84683,
+    "Wed": 85398,
+    "Thu": 86909,
+    "Fri": 108348,
+    "Sat": 91046,
+    "Sun": 83367
+   },
+   {
+    "month": 7,
+    "Mon": 107548,
+    "Tue": 104133,
+    "Wed": 82039,
+    "Thu": 85493,
+    "Fri": 86414,
+    "Sat": 74704,
+    "Sun": 104968
+   },
+   {
+    "month": 8,
+    "Mon": 86127,
+    "Tue": 83212,
+    "Wed": 105674,
+    "Thu": 107657,
+    "Fri": 107830,
+    "Sat": 71131,
+    "Sun": 83042
+   },
+   {
+    "month": 9,
+    "Mon": 82835,
+    "Tue": 79583,
+    "Wed": 80449,
+    "Thu": 83185,
+    "Fri": 83406,
+    "Sat": 80241,
+    "Sun": 96050
+   },
+   {
+    "month": 10,
+    "Mon": 104466,
+    "Tue": 99331,
+    "Wed": 98170,
+    "Thu": 84718,
+    "Fri": 84881,
+    "Sat": 65358,
+    "Sun": 79177
+   },
+   {
+    "month": 11,
+    "Mon": 82887,
+    "Tue": 79705,
+    "Wed": 80600,
+    "Thu": 94491,
+    "Fri": 98167,
+    "Sat": 69304,
+    "Sun": 81024
+   },
+   {
+    "month": 12,
+    "Mon": 93238,
+    "Tue": 72911,
+    "Wed": 79814,
+    "Thu": 82381,
+    "Fri": 82608,
+    "Sat": 85225,
+    "Sun": 97665
+   }
+  ],
+  "heatmap_avg": [
+   {
+    "Mon": 18984.0,
+    "Tue": 18601.0,
+    "Wed": 18890.0,
+    "Thu": 19376.0,
+    "Fri": 19482.0,
+    "Sat": 15104.0,
+    "Sun": 17973.0,
+    "month": 1
+   },
+   {
+    "Mon": 19667.0,
+    "Tue": 18902.0,
+    "Wed": 19021.0,
+    "Thu": 19676.0,
+    "Fri": 19811.0,
+    "Sat": 15341.0,
+    "Sun": 17766.0,
+    "month": 2
+   },
+   {
+    "Mon": 20498.0,
+    "Tue": 20043.0,
+    "Wed": 20258.0,
+    "Thu": 20485.0,
+    "Fri": 20572.0,
+    "Sat": 16955.0,
+    "Sun": 19683.0,
+    "month": 3
+   },
+   {
+    "Mon": 20717.0,
+    "Tue": 19961.0,
+    "Wed": 20241.0,
+    "Thu": 20731.0,
+    "Fri": 20779.0,
+    "Sat": 16610.0,
+    "Sun": 19834.0,
+    "month": 4
+   },
+   {
+    "Mon": 20618.0,
+    "Tue": 20178.0,
+    "Wed": 20424.0,
+    "Thu": 20895.0,
+    "Fri": 20945.0,
+    "Sat": 16534.0,
+    "Sun": 19165.0,
+    "month": 5
+   },
+   {
+    "Mon": 21611.0,
+    "Tue": 21171.0,
+    "Wed": 21350.0,
+    "Thu": 21727.0,
+    "Fri": 21670.0,
+    "Sat": 18209.0,
+    "Sun": 20842.0,
+    "month": 6
+   },
+   {
+    "Mon": 21510.0,
+    "Tue": 20827.0,
+    "Wed": 20510.0,
+    "Thu": 21373.0,
+    "Fri": 21604.0,
+    "Sat": 18676.0,
+    "Sun": 20994.0,
+    "month": 7
+   },
+   {
+    "Mon": 21532.0,
+    "Tue": 20803.0,
+    "Wed": 21135.0,
+    "Thu": 21531.0,
+    "Fri": 21566.0,
+    "Sat": 17783.0,
+    "Sun": 20761.0,
+    "month": 8
+   },
+   {
+    "Mon": 20709.0,
+    "Tue": 19896.0,
+    "Wed": 20112.0,
+    "Thu": 20796.0,
+    "Fri": 20852.0,
+    "Sat": 16048.0,
+    "Sun": 19210.0,
+    "month": 9
+   },
+   {
+    "Mon": 20893.0,
+    "Tue": 19866.0,
+    "Wed": 19634.0,
+    "Thu": 21180.0,
+    "Fri": 21220.0,
+    "Sat": 16340.0,
+    "Sun": 19794.0,
+    "month": 10
+   },
+   {
+    "Mon": 20722.0,
+    "Tue": 19926.0,
+    "Wed": 20150.0,
+    "Thu": 18898.0,
+    "Fri": 19633.0,
+    "Sat": 17326.0,
+    "Sun": 20256.0,
+    "month": 11
+   },
+   {
+    "Mon": 18648.0,
+    "Tue": 18228.0,
+    "Wed": 19954.0,
+    "Thu": 20595.0,
+    "Fri": 20652.0,
+    "Sat": 17045.0,
+    "Sun": 19533.0,
+    "month": 12
+   }
+  ],
+  "level_seconds": 144.3,
+  "timings": {
+   "2.0 load (CSV -> clean parquet)": 87.34,
+   "2.1 airport aggregation + join": 2.239,
+   "2.2 monthly": 0.621,
+   "2.2 heat map pivot": 0.847
+  }
+ },
+ "level3": {
+  "udf_distribution": [
+   {
+    "delay_category": "No Delay",
+    "flights": 4646995,
+    "avg_arr_delay": -9.9,
+    "pct": 64.42
+   },
+   {
+    "delay_category": "Short Delay",
+    "flights": 1186395,
+    "avg_arr_delay": 1.4,
+    "pct": 16.45
+   },
+   {
+    "delay_category": "Medium Delay",
+    "flights": 822759,
+    "avg_arr_delay": 27.4,
+    "pct": 11.41
+   },
+   {
+    "delay_category": "Long Delay",
+    "flights": 364038,
+    "avg_arr_delay": 96.9,
+    "pct": 5.05
+   },
+   {
+    "delay_category": "Extreme Delay",
+    "flights": 76025,
+    "avg_arr_delay": 301.9,
+    "pct": 1.05
+   },
+   {
+    "delay_category": null,
+    "flights": 117234,
+    "avg_arr_delay": -5.9,
+    "pct": 1.63
+   }
+  ],
+  "udf_perf": [
+   {
+    "method": "Python UDF",
+    "median_s": 4.050629681999908,
+    "min_s": 4.036003022000045,
+    "plan_node": "BatchEvalPython",
+    "vs_builtin": 17.613752824915945
+   },
+   {
+    "method": "when().otherwise()",
+    "median_s": 0.22996971300005953,
+    "min_s": 0.22379441800001132,
+    "plan_node": "CaseWhen (Catalyst, codegen)",
+    "vs_builtin": 1.0
+   },
+   {
+    "method": "pandas UDF (Arrow)",
+    "median_s": 2.348348842000064,
+    "min_s": 2.332339536000063,
+    "plan_node": "ArrowEvalPython",
+    "vs_builtin": 10.211557040989376
+   }
+  ],
+  "daily_rows": 6295,
+  "gaps": 0,
+  "jumps": [
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-06-17",
+    "prev_date": "2018-06-16",
+    "prev_day_delay": 35.8,
+    "avg_arr_delay": 185.9,
+    "change": 150.0,
+    "flights": 801
+   },
+   {
+    "OP_CARRIER": "B6",
+    "FL_DATE": "2018-01-05",
+    "prev_date": "2018-01-04",
+    "prev_day_delay": 20.4,
+    "avg_arr_delay": 112.1,
+    "change": 91.7,
+    "flights": 832
+   },
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-02-04",
+    "prev_date": "2018-02-03",
+    "prev_day_delay": 3.2,
+    "avg_arr_delay": 87.0,
+    "change": 83.7,
+    "flights": 680
+   },
+   {
+    "OP_CARRIER": "DL",
+    "FL_DATE": "2018-01-17",
+    "prev_date": "2018-01-16",
+    "prev_day_delay": -1.2,
+    "avg_arr_delay": 82.2,
+    "change": 83.5,
+    "flights": 2429
+   },
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-06-15",
+    "prev_date": "2018-06-14",
+    "prev_day_delay": 1.3,
+    "avg_arr_delay": 79.8,
+    "change": 78.5,
+    "flights": 818
+   },
+   {
+    "OP_CARRIER": "NK",
+    "FL_DATE": "2018-08-14",
+    "prev_date": "2018-08-13",
+    "prev_day_delay": 46.6,
+    "avg_arr_delay": 119.4,
+    "change": 72.7,
+    "flights": 510
+   },
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-06-20",
+    "prev_date": "2018-06-19",
+    "prev_day_delay": 44.2,
+    "avg_arr_delay": 116.5,
+    "change": 72.3,
+    "flights": 818
+   },
+   {
+    "OP_CARRIER": "AS",
+    "FL_DATE": "2018-11-20",
+    "prev_date": "2018-11-19",
+    "prev_day_delay": -5.2,
+    "avg_arr_delay": 65.6,
+    "change": 70.9,
+    "flights": 729
+   },
+   {
+    "OP_CARRIER": "9E",
+    "FL_DATE": "2018-02-07",
+    "prev_date": "2018-02-06",
+    "prev_day_delay": -10.7,
+    "avg_arr_delay": 59.3,
+    "change": 70.0,
+    "flights": 666
+   },
+   {
+    "OP_CARRIER": "9E",
+    "FL_DATE": "2018-08-11",
+    "prev_date": "2018-08-10",
+    "prev_day_delay": 1.2,
+    "avg_arr_delay": 65.6,
+    "change": 64.4,
+    "flights": 543
+   }
+  ],
+  "recoveries": [
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-06-17",
+    "avg_arr_delay": 185.9,
+    "next_day_delay": 65.6,
+    "change_next": -120.2
+   },
+   {
+    "OP_CARRIER": "NK",
+    "FL_DATE": "2018-08-14",
+    "avg_arr_delay": 119.4,
+    "next_day_delay": 21.6,
+    "change_next": -97.8
+   },
+   {
+    "OP_CARRIER": "OH",
+    "FL_DATE": "2018-06-20",
+    "avg_arr_delay": 116.5,
+    "next_day_delay": 27.7,
+    "change_next": -88.8
+   },
+   {
+    "OP_CARRIER": "DL",
+    "FL_DATE": "2018-01-17",
+    "avg_arr_delay": 82.2,
+    "next_day_delay": 7.9,
+    "change_next": -74.4
+   },
+   {
+    "OP_CARRIER": "9E",
+    "FL_DATE": "2018-04-16",
+    "avg_arr_delay": 72.7,
+    "next_day_delay": 3.2,
+    "change_next": -69.5
+   }
+  ],
+  "rank_table": [
+   {
+    "OP_CARRIER": "F9",
+    "1": 4,
+    "2": 2,
+    "3": 5,
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 2,
+    "11": 3,
+    "12": 4,
+    "avg_rank": 2.3,
+    "months_worst": 5
+   },
+   {
+    "OP_CARRIER": "B6",
+    "1": 1,
+    "2": 9,
+    "3": 1,
+    "4": 1,
+    "5": 3,
+    "6": 11,
+    "7": 3,
+    "8": 2,
+    "9": 5,
+    "10": 5,
+    "11": 2,
+    "12": 3,
+    "avg_rank": 3.8,
+    "months_worst": 3
+   },
+   {
+    "OP_CARRIER": "G4",
+    "1": 7,
+    "2": 7,
+    "3": 3,
+    "4": 3,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 11,
+    "9": 9,
+    "10": 6,
+    "11": 6,
+    "12": 6,
+    "avg_rank": 5.3,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "EV",
+    "1": 5,
+    "2": 3,
+    "3": 8,
+    "4": 8,
+    "5": 12,
+    "6": 9,
+    "7": 9,
+    "8": 7,
+    "9": 3,
+    "10": 3,
+    "11": 1,
+    "12": 1,
+    "avg_rank": 5.8,
+    "months_worst": 2
+   },
+   {
+    "OP_CARRIER": "OH",
+    "1": 2,
+    "2": 1,
+    "3": 4,
+    "4": 5,
+    "5": 4,
+    "6": 3,
+    "7": 8,
+    "8": 9,
+    "9": 7,
+    "10": 14,
+    "11": 9,
+    "12": 11,
+    "avg_rank": 6.4,
+    "months_worst": 1
+   },
+   {
+    "OP_CARRIER": "YV",
+    "1": 8,
+    "2": 4,
+    "3": 11,
+    "4": 14,
+    "5": 11,
+    "6": 10,
+    "7": 6,
+    "8": 5,
+    "9": 2,
+    "10": 1,
+    "11": 4,
+    "12": 2,
+    "avg_rank": 6.5,
+    "months_worst": 1
+   },
+   {
+    "OP_CARRIER": "OO",
+    "1": 3,
+    "2": 6,
+    "3": 7,
+    "4": 9,
+    "5": 6,
+    "6": 7,
+    "7": 12,
+    "8": 6,
+    "9": 12,
+    "10": 7,
+    "11": 7,
+    "12": 5,
+    "avg_rank": 7.3,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "UA",
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 13,
+    "5": 8,
+    "6": 4,
+    "7": 7,
+    "8": 3,
+    "9": 6,
+    "10": 8,
+    "11": 5,
+    "12": 8,
+    "avg_rank": 9.2,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "MQ",
+    "1": 6,
+    "2": 5,
+    "3": 12,
+    "4": 11,
+    "5": 10,
+    "6": 5,
+    "7": 13,
+    "8": 13,
+    "9": 8,
+    "10": 9,
+    "11": 12,
+    "12": 7,
+    "avg_rank": 9.3,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "AA",
+    "1": 12,
+    "2": 13,
+    "3": 13,
+    "4": 15,
+    "5": 9,
+    "6": 8,
+    "7": 5,
+    "8": 8,
+    "9": 4,
+    "10": 4,
+    "11": 10,
+    "12": 10,
+    "avg_rank": 9.3,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "NK",
+    "1": 14,
+    "2": 11,
+    "3": 14,
+    "4": 7,
+    "5": 5,
+    "6": 6,
+    "7": 4,
+    "8": 4,
+    "9": 13,
+    "10": 16,
+    "11": 13,
+    "12": 13,
+    "avg_rank": 10.0,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "9E",
+    "1": 9,
+    "2": 10,
+    "3": 9,
+    "4": 4,
+    "5": 13,
+    "6": 15,
+    "7": 11,
+    "8": 10,
+    "9": 11,
+    "10": 12,
+    "11": 8,
+    "12": 14,
+    "avg_rank": 10.5,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "WN",
+    "1": 13,
+    "2": 12,
+    "3": 6,
+    "4": 6,
+    "5": 7,
+    "6": 12,
+    "7": 10,
+    "8": 15,
+    "9": 14,
+    "10": 10,
+    "11": 14,
+    "12": 9,
+    "avg_rank": 10.7,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "VX",
+    "1": 17,
+    "2": 15,
+    "3": 2,
+    "4": null,
+    "5": null,
+    "6": null,
+    "7": null,
+    "8": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "12": null,
+    "avg_rank": 11.3,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "YX",
+    "1": 10,
+    "2": 14,
+    "3": 15,
+    "4": 12,
+    "5": 15,
+    "6": 13,
+    "7": 14,
+    "8": 12,
+    "9": 10,
+    "10": 11,
+    "11": 11,
+    "12": 12,
+    "avg_rank": 12.4,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "HA",
+    "1": 11,
+    "2": 8,
+    "3": 10,
+    "4": 10,
+    "5": 17,
+    "6": 16,
+    "7": 17,
+    "8": 17,
+    "9": 15,
+    "10": 15,
+    "11": 17,
+    "12": 15,
+    "avg_rank": 14.0,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "AS",
+    "1": 18,
+    "2": 18,
+    "3": 18,
+    "4": 16,
+    "5": 14,
+    "6": 17,
+    "7": 16,
+    "8": 14,
+    "9": 16,
+    "10": 13,
+    "11": 16,
+    "12": 16,
+    "avg_rank": 16.0,
+    "months_worst": 0
+   },
+   {
+    "OP_CARRIER": "DL",
+    "1": 15,
+    "2": 17,
+    "3": 17,
+    "4": 17,
+    "5": 16,
+    "6": 14,
+    "7": 15,
+    "8": 16,
+    "9": 17,
+    "10": 17,
+    "11": 15,
+    "12": 17,
+    "avg_rank": 16.1,
+    "months_worst": 0
+   }
+  ],
+  "trend": {
+   "overall_slope": 0.11727272727272704,
+   "overall_label": "стабільно",
+   "h1": 4.415,
+   "h2": 5.505,
+   "peak": [
+    8,
+    9.73
+   ],
+   "low": [
+    3,
+    2.03
+   ],
+   "monthly": [
+    {
+     "month": 1,
+     "avg_arr_delay": 2.83,
+     "avg_dep_delay": 9.49,
+     "flights": 570118,
+     "mom_change": null
+    },
+    {
+     "month": 2,
+     "avg_arr_delay": 3.68,
+     "avg_dep_delay": 9.39,
+     "flights": 520731,
+     "mom_change": 0.85
+    },
+    {
+     "month": 3,
+     "avg_arr_delay": 2.03,
+     "avg_dep_delay": 7.64,
+     "flights": 611987,
+     "mom_change": -1.65
+    },
+    {
+     "month": 4,
+     "avg_arr_delay": 3.61,
+     "avg_dep_delay": 8.45,
+     "flights": 596046,
+     "mom_change": 1.58
+    },
+    {
+     "month": 5,
+     "avg_arr_delay": 5.84,
+     "avg_dep_delay": 10.67,
+     "flights": 616529,
+     "mom_change": 2.23
+    },
+    {
+     "month": 6,
+     "avg_arr_delay": 8.5,
+     "avg_dep_delay": 13.06,
+     "flights": 626193,
+     "mom_change": 2.66
+    },
+    {
+     "month": 7,
+     "avg_arr_delay": 9.1,
+     "avg_dep_delay": 13.63,
+     "flights": 645299,
+     "mom_change": 0.6
+    },
+    {
+     "month": 8,
+     "avg_arr_delay": 9.73,
+     "avg_dep_delay": 13.74,
+     "flights": 644673,
+     "mom_change": 0.63
+    },
+    {
+     "month": 9,
+     "avg_arr_delay": 2.77,
+     "avg_dep_delay": 7.38,
+     "flights": 585749,
+     "mom_change": -6.96
+    },
+    {
+     "month": 10,
+     "avg_arr_delay": 2.82,
+     "avg_dep_delay": 6.99,
+     "flights": 616101,
+     "mom_change": 0.05
+    },
+    {
+     "month": 11,
+     "avg_arr_delay": 5.26,
+     "avg_dep_delay": 9.47,
+     "flights": 586178,
+     "mom_change": 2.44
+    },
+    {
+     "month": 12,
+     "avg_arr_delay": 3.35,
+     "avg_dep_delay": 8.99,
+     "flights": 593842,
+     "mom_change": -1.91
+    }
+   ],
+   "carriers": [
+    {
+     "OP_CARRIER": "VX",
+     "months": 3,
+     "slope_min_per_month": 5.418,
+     "r2": 0.87,
+     "avg_h1": 1.47,
+     "avg_h2": null,
+     "trend": "недостатньо даних"
+    },
+    {
+     "OP_CARRIER": "YV",
+     "months": 12,
+     "slope_min_per_month": 1.003,
+     "r2": 0.5,
+     "avg_h1": 4.42,
+     "avg_h2": 12.72,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "UA",
+     "months": 12,
+     "slope_min_per_month": 0.831,
+     "r2": 0.26,
+     "avg_h1": 2.52,
+     "avg_h2": 8.2,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "EV",
+     "months": 12,
+     "slope_min_per_month": 0.802,
+     "r2": 0.5,
+     "avg_h1": 6.18,
+     "avg_h2": 12.05,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "AA",
+     "months": 12,
+     "slope_min_per_month": 0.547,
+     "r2": 0.21,
+     "avg_h1": 3.08,
+     "avg_h2": 7.55,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "AS",
+     "months": 12,
+     "slope_min_per_month": 0.486,
+     "r2": 0.25,
+     "avg_h1": -2.42,
+     "avg_h2": 0.56,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "F9",
+     "months": 12,
+     "slope_min_per_month": 0.401,
+     "r2": 0.05,
+     "avg_h1": 12.29,
+     "avg_h2": 15.74,
+     "trend": "зростає"
+    },
+    {
+     "OP_CARRIER": "YX",
+     "months": 12,
+     "slope_min_per_month": 0.182,
+     "r2": 0.07,
+     "avg_h1": 2.08,
+     "avg_h2": 3.96,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "NK",
+     "months": 12,
+     "slope_min_per_month": -0.026,
+     "r2": 0.0,
+     "avg_h1": 4.51,
+     "avg_h2": 5.35,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "WN",
+     "months": 12,
+     "slope_min_per_month": -0.062,
+     "r2": 0.01,
+     "avg_h1": 4.87,
+     "avg_h2": 4.03,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "9E",
+     "months": 12,
+     "slope_min_per_month": -0.097,
+     "r2": 0.01,
+     "avg_h1": 4.11,
+     "avg_h2": 4.75,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "DL",
+     "months": 12,
+     "slope_min_per_month": -0.113,
+     "r2": 0.01,
+     "avg_h1": -0.02,
+     "avg_h2": -0.86,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "MQ",
+     "months": 12,
+     "slope_min_per_month": -0.148,
+     "r2": 0.03,
+     "avg_h1": 5.82,
+     "avg_h2": 4.96,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "OO",
+     "months": 12,
+     "slope_min_per_month": -0.157,
+     "r2": 0.03,
+     "avg_h1": 7.33,
+     "avg_h2": 6.72,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "B6",
+     "months": 12,
+     "slope_min_per_month": -0.229,
+     "r2": 0.03,
+     "avg_h1": 11.38,
+     "avg_h2": 11.33,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "G4",
+     "months": 12,
+     "slope_min_per_month": -0.231,
+     "r2": 0.02,
+     "avg_h1": 10.31,
+     "avg_h2": 8.36,
+     "trend": "стабільно"
+    },
+    {
+     "OP_CARRIER": "HA",
+     "months": 12,
+     "slope_min_per_month": -0.411,
+     "r2": 0.49,
+     "avg_h1": 2.28,
+     "avg_h2": -0.41,
+     "trend": "спадає"
+    },
+    {
+     "OP_CARRIER": "OH",
+     "months": 12,
+     "slope_min_per_month": -0.707,
+     "r2": 0.25,
+     "avg_h1": 10.81,
+     "avg_h2": 5.88,
+     "trend": "спадає"
+    }
+   ],
+   "counts": {
+    "зростає": 6,
+    "спадає": 2,
+    "стабільно": 9,
+    "недостатньо даних": 1
+   }
+  },
+  "stability": [
+   {
+    "OP_CARRIER": "B6",
+    "flights": 305010,
+    "mean_daily_delay": 11.71,
+    "variance_daily": 299.9,
+    "std_daily": 17.32,
+    "std_flight": 50.92
+   },
+   {
+    "OP_CARRIER": "OH",
+    "flights": 278457,
+    "mean_daily_delay": 9.14,
+    "variance_daily": 297.2,
+    "std_daily": 17.24,
+    "std_flight": 43.97
+   },
+   {
+    "OP_CARRIER": "9E",
+    "flights": 245917,
+    "mean_daily_delay": 4.31,
+    "variance_daily": 263.1,
+    "std_daily": 16.22,
+    "std_flight": 56.85
+   },
+   {
+    "OP_CARRIER": "VX",
+    "flights": 17670,
+    "mean_daily_delay": 1.58,
+    "variance_daily": 196.8,
+    "std_daily": 14.03,
+    "std_flight": 36.34
+   },
+   {
+    "OP_CARRIER": "NK",
+    "flights": 176178,
+    "mean_daily_delay": 4.92,
+    "variance_daily": 169.4,
+    "std_daily": 13.01,
+    "std_flight": 55.8
+   },
+   {
+    "OP_CARRIER": "EV",
+    "flights": 202890,
+    "mean_daily_delay": 9.13,
+    "variance_daily": 142.9,
+    "std_daily": 11.96,
+    "std_flight": 64.49
+   },
+   {
+    "OP_CARRIER": "F9",
+    "flights": 120035,
+    "mean_daily_delay": 14.04,
+    "variance_daily": 138.8,
+    "std_daily": 11.78,
+    "std_flight": 57.06
+   },
+   {
+    "OP_CARRIER": "YX",
+    "flights": 316090,
+    "mean_daily_delay": 3.09,
+    "variance_daily": 138.0,
+    "std_daily": 11.75,
+    "std_flight": 44.28
+   },
+   {
+    "OP_CARRIER": "YV",
+    "flights": 215138,
+    "mean_daily_delay": 8.67,
+    "variance_daily": 127.7,
+    "std_daily": 11.3,
+    "std_flight": 55.36
+   },
+   {
+    "OP_CARRIER": "UA",
+    "flights": 621565,
+    "mean_daily_delay": 5.28,
+    "variance_daily": 112.7,
+    "std_daily": 10.62,
+    "std_flight": 50.28
+   },
+   {
+    "OP_CARRIER": "DL",
+    "flights": 949283,
+    "mean_daily_delay": -0.6,
+    "variance_daily": 109.8,
+    "std_daily": 10.48,
+    "std_flight": 42.83
+   },
+   {
+    "OP_CARRIER": "G4",
+    "flights": 96221,
+    "mean_daily_delay": 7.91,
+    "variance_daily": 104.1,
+    "std_daily": 10.2,
+    "std_flight": 54.33
+   },
+   {
+    "OP_CARRIER": "MQ",
+    "flights": 296001,
+    "mean_daily_delay": 5.41,
+    "variance_daily": 99.3,
+    "std_daily": 9.96,
+    "std_flight": 40.89
+   },
+   {
+    "OP_CARRIER": "AA",
+    "flights": 916818,
+    "mean_daily_delay": 5.27,
+    "variance_daily": 81.7,
+    "std_daily": 9.04,
+    "std_flight": 46.96
+   },
+   {
+    "OP_CARRIER": "OO",
+    "flights": 774137,
+    "mean_daily_delay": 6.91,
+    "variance_daily": 79.9,
+    "std_daily": 8.94,
+    "std_flight": 60.0
+   },
+   {
+    "OP_CARRIER": "AS",
+    "flights": 245761,
+    "mean_daily_delay": -0.96,
+    "variance_daily": 55.0,
+    "std_daily": 7.42,
+    "std_flight": 31.23
+   },
+   {
+    "OP_CARRIER": "WN",
+    "flights": 1352552,
+    "mean_daily_delay": 4.32,
+    "variance_daily": 44.3,
+    "std_daily": 6.65,
+    "std_flight": 31.97
+   },
+   {
+    "OP_CARRIER": "HA",
+    "flights": 83723,
+    "mean_daily_delay": 0.88,
+    "variance_daily": 22.1,
+    "std_daily": 4.7,
+    "std_flight": 33.21
+   }
+  ],
+  "level_seconds": 68.9,
+  "timings": {
+   "3.0 load": 8.337,
+   "3.2 window functions": 1.016
+  }
+ }
+}
